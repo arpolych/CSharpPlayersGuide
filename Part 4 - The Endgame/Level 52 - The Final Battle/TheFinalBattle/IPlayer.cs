@@ -1,5 +1,8 @@
 ﻿namespace TheFinalBattle
 {
+    /// <summary>
+    /// Declares the main components of a player in our game.
+    /// </summary>
     public interface IPlayer
     {
         /// <summary>
