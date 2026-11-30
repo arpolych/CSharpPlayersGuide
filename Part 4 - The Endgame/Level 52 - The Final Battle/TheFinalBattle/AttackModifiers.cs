@@ -2,6 +2,9 @@
 {
     public interface IAttackModifier
     {
+        /// <summary>
+        /// Name of the attack modifier.
+        /// </summary>
         string Name { get; }
         AttackData ApplyOn(AttackData attackData);
     }
