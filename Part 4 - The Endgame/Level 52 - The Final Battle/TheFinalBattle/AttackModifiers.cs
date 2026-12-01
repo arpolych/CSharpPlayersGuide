@@ -6,14 +6,30 @@
         /// Name of the attack modifier.
         /// </summary>
         string Name { get; }
+        /// <summary>
+        /// Applies the attack modifier on the provided attack data.
+        /// </summary>
+        /// <param name="attackData">The attack data the modifier will apply on.</param>
+        /// <returns>The attack data with the attack modifier applied on them.</returns>
         AttackData ApplyOn(AttackData attackData);
     }
 
     public abstract class OffensiveAttackModifier : IAttackModifier
     {
+        /// <summary>
+        /// Name of the offensive attack modifier.
+        /// </summary>
         public abstract string Name { get; }
+        /// <summary>
+        /// The value of damage increase this modifier is going to have.
+        /// </summary>
         public abstract int DamageIncrease { get; }
 
+        /// <summary>
+        /// Applies the offensive attack modifier on the specified attack data.
+        /// </summary>
+        /// <param name="attackData">Some attack data this modifier will apply itself on.</param>
+        /// <returns>Returns the attack data with certain value alterations.</returns>
         public AttackData ApplyOn(AttackData attackData)
         {
             return ApplyOffenseOn(attackData);
