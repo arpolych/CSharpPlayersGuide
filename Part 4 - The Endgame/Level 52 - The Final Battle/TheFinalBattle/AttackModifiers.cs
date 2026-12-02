@@ -35,6 +35,11 @@
             return ApplyOffenseOn(attackData);
         }
 
+        /// <summary>
+        /// Applies the effect.
+        /// </summary>
+        /// <param name="attackData"></param>
+        /// <returns></returns>
         protected abstract AttackData ApplyOffenseOn(AttackData attackData);
 
         protected AttackData ApplyDamageIncreaseOn(AttackData attackData)
