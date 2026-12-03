@@ -36,10 +36,10 @@
         }
 
         /// <summary>
-        /// Applies the effect.
+        /// Applies the offense modifier effect on the given attack data.
         /// </summary>
-        /// <param name="attackData"></param>
-        /// <returns></returns>
+        /// <param name="attackData">The attack data to apply the offense modifier.</param>
+        /// <returns>The modified attack data.</returns>
         protected abstract AttackData ApplyOffenseOn(AttackData attackData);
 
         protected AttackData ApplyDamageIncreaseOn(AttackData attackData)
