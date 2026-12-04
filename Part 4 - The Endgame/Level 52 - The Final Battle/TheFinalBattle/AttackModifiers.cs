@@ -42,6 +42,11 @@
         /// <returns>The modified attack data.</returns>
         protected abstract AttackData ApplyOffenseOn(AttackData attackData);
 
+        /// <summary>
+        /// Applies a damage increase on the specified attack data.
+        /// </summary>
+        /// <param name="attackData">The attack data to modify.</param>
+        /// <returns>The modified attack data with a damage increase applied to them.</returns>
         protected AttackData ApplyDamageIncreaseOn(AttackData attackData)
         {
             int increase = attackData.IncreaseDamage(DamageIncrease);
