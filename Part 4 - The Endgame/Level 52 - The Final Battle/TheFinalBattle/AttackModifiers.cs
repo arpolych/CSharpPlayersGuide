@@ -1,5 +1,8 @@
 ﻿namespace TheFinalBattle
 {
+    /// <summary>
+    /// Main template of the attack modifiers in the "Final Battle".
+    /// </summary>
     public interface IAttackModifier
     {
         /// <summary>
@@ -14,6 +17,9 @@
         AttackData ApplyOn(AttackData attackData);
     }
 
+    /// <summary>
+    /// Main template of the offensive attack modifiers in the "Final Battle".
+    /// </summary>
     public abstract class OffensiveAttackModifier : IAttackModifier
     {
         /// <summary>
@@ -60,20 +66,43 @@
         }
     }
 
+    /// <summary>
+    /// The stone offensive attack modifier used in the "Final Battle".
+    /// </summary>
     public class Stone : OffensiveAttackModifier
     {
+        /// <summary>
+        /// Attack modifier's name.
+        /// </summary>
         public override string Name { get; } = "Stone";
+        /// <summary>
+        /// Attack modifier's damage increase.
+        /// </summary>
         public override int DamageIncrease { get; } = 3;
 
+        /// <summary>
+        /// Applies the stone offensive attack modifier on the specified attack data.
+        /// </summary>
+        /// <param name="attackData">The attack data to modify.</param>
+        /// <returns>The modified attack data with the stone offense modifier applied to them.</returns>
         protected override AttackData ApplyOffenseOn(AttackData attackData)
         {
             return base.ApplyDamageIncreaseOn(attackData);
         }
     }
 
+    /// <summary>
+    /// The binary helm iron offensive attack modifier used in the "Final Battle".
+    /// </summary>
     public class BinaryHelmIron : OffensiveAttackModifier
     {
+        /// <summary>
+        /// Attack modifier's name.
+        /// </summary>
         public override string Name => "Binary Helm Iron";
+        /// <summary>
+        /// Attack modifier's damage increase.
+        /// </summary>
         public override int DamageIncrease
         {
             get
@@ -87,6 +116,11 @@
             }
         }
 
+        /// <summary>
+        /// Applies the binary helm iron offensive attack modifier on the specified attack data.
+        /// </summary>
+        /// <param name="attackData">The attack data to modify.</param>
+        /// <returns>The modified attack data with the binary helm iron offense modifier applied to them.</returns>
         protected override AttackData ApplyOffenseOn(AttackData attackData)
         {
             throw new NotImplementedException();
