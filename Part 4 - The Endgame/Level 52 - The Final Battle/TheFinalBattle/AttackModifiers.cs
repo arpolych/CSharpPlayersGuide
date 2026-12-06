@@ -129,6 +129,9 @@
 
     public abstract class DefensiveAttackModifier : IAttackModifier
     {
+        /// <summary>
+        /// Defensive's attack modifier's name.
+        /// </summary>
         public abstract string Name { get; }
         public abstract int DamageReduction { get; }
 
