@@ -203,6 +203,9 @@
 
     public class ObjectSight : DefensiveAttackModifier
     {
+        /// <summary>
+        /// Object sight's name.
+        /// </summary>
         public override string Name { get; } = "OBJECT SIGHT";
         public override int DamageReduction { get; } = 2;
 
