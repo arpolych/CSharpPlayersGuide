@@ -207,6 +207,9 @@
         /// Object sight's name.
         /// </summary>
         public override string Name { get; } = "OBJECT SIGHT";
+        /// <summary>
+        /// The damage reduction of object sight.
+        /// </summary>
         public override int DamageReduction { get; } = 2;
 
         protected override AttackData ApplyDefenseOn(AttackData attackData)
