@@ -201,6 +201,9 @@
         }
     }
 
+    /// <summary>
+    /// Object sight is a defensive attack modifier used by the final battle's characters.
+    /// </summary>
     public class ObjectSight : DefensiveAttackModifier
     {
         /// <summary>
