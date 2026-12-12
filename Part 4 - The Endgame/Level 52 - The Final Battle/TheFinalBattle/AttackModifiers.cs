@@ -215,6 +215,11 @@
         /// </summary>
         public override int DamageReduction { get; } = 2;
 
+        /// <summary>
+        /// Applied the Object Sight defense modifier on the attack data.
+        /// </summary>
+        /// <param name="attackData">The attack data to modify.</param>
+        /// <returns>Attack data modifed by Object Sight.</returns>
         protected override AttackData ApplyDefenseOn(AttackData attackData)
         {
             if (attackData.DamageType == DamageType.Decoding)
