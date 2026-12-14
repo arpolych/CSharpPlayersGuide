@@ -231,6 +231,9 @@
         }
     }
 
+    /// <summary>
+    /// The binary helm armor, a defensive attack modifier in the game.
+    /// </summary>
     public class BinaryHelmArmor : DefensiveAttackModifier
     {
         public override string Name => "B-HELM ARMOR";
