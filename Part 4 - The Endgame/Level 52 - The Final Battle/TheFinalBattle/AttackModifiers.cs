@@ -236,7 +236,13 @@
     /// </summary>
     public class BinaryHelmArmor : DefensiveAttackModifier
     {
+        /// <summary>
+        /// "B-HELM ARMOR".
+        /// </summary>
         public override string Name => "B-HELM ARMOR";
+        /// <summary>
+        /// 
+        /// </summary>
         public override int DamageReduction
         {
             get
