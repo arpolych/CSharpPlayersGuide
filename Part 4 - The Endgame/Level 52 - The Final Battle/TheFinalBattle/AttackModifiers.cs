@@ -241,7 +241,7 @@
         /// </summary>
         public override string Name => "B-HELM ARMOR";
         /// <summary>
-        /// 
+        /// Damage reduction.
         /// </summary>
         public override int DamageReduction
         {
@@ -256,6 +256,11 @@
             }
         }
 
+        /// <summary>
+        /// Applies the object sight defense modifier.
+        /// </summary>
+        /// <param name="attackData">The attack data to modify.</param>
+        /// <returns>Attack data modified by the sight defense modifier.</returns>
         protected override AttackData ApplyDefenseOn(AttackData attackData)
         {
             return base.ApplyDamageReductionOn(attackData);
