@@ -1,5 +1,4 @@
-﻿using System.Text;
-using TheFinalBattle.BattleStatus;
+﻿using TheFinalBattle.BattleStatus;
 
 namespace TheFinalBattle
 {
