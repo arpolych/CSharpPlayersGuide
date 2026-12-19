@@ -4,6 +4,9 @@ namespace TheFinalBattle
 {
     public class Battle
     {
+        /// <summary>
+        /// 
+        /// </summary>
         public const int ChoiceTimeForPC = 100;
         public static Random Randomness { get; } = new Random();
         public Party Heroes { get; }
@@ -26,6 +29,10 @@ namespace TheFinalBattle
             Run();
         }
 
+        /// <summary>
+        /// New run function.
+        /// </summary>
+        /// <exception cref="Exception"></exception>
         public void Run()
         {
             bool gameOver = false;
