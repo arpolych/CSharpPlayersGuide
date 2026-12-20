@@ -5,7 +5,7 @@ namespace TheFinalBattle
     public class Battle
     {
         /// <summary>
-        /// 
+        /// Time between PC choices.
         /// </summary>
         public const int ChoiceTimeForPC = 100;
         public static Random Randomness { get; } = new Random();
