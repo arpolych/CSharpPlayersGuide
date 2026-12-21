@@ -2,19 +2,45 @@
 
 namespace TheFinalBattle
 {
+    /// <summary>
+    /// Creates and manages battles between heroes and monsters in our final game.
+    /// </summary>
     public class Battle
     {
         /// <summary>
-        /// Time between PC choices.
+        /// Wait time for PC decision making.
         /// </summary>
         public const int ChoiceTimeForPC = 100;
+        /// <summary>
+        /// Random object of the entire game project.
+        /// </summary>
         public static Random Randomness { get; } = new Random();
+        /// <summary>
+        /// The heroes party of the battle.
+        /// </summary>
         public Party Heroes { get; }
+        /// <summary>
+        /// The monsters party of the battle.
+        /// </summary>
         public Party Monsters { get; private set; }
+        /// <summary>
+        /// The monster wave list of the game.
+        /// </summary>
         public Party[] MonsterWaves { get; }
+        /// <summary>
+        /// Indicates if more monster waves are available.
+        /// </summary>
         private bool HasMoreMonsterWaves => _currentWaveIndex < MonsterWaves.Length;
+        /// <summary>
+        /// Current monster wave index from all waves found in <seealso cref="MonsterWaves"/>.
+        /// </summary>
         private int _currentWaveIndex = 0;
 
+        /// <summary>
+        /// Creates a battle with specific heroes party and monster waves.
+        /// </summary>
+        /// <param name="heroes">The heroes party.</param>
+        /// <param name="monsterWaves">THe monster party waves.</param>
         public Battle(Party heroes, params Party[] monsterWaves)
         {
             Heroes = heroes;
@@ -22,6 +48,10 @@ namespace TheFinalBattle
             Monsters = MonsterWaves[_currentWaveIndex];
         }
 
+        /// <summary>
+        /// Runs the battle from the specified monster wave index.
+        /// </summary>
+        /// <param name="waveIndex">The monster wave index from which the battle is going to start from.</param>
         public void Run(int waveIndex)
         {
             Monsters = MonsterWaves[waveIndex];
@@ -30,9 +60,9 @@ namespace TheFinalBattle
         }
 
         /// <summary>
-        /// New run function.
+        /// Runs the battle from the first monster wave index until the last.
         /// </summary>
-        /// <exception cref="Exception"></exception>
+        /// <exception cref="Exception">"Unable to retrieve next playing party!"</exception>
         public void Run()
         {
             bool gameOver = false;
@@ -112,6 +142,12 @@ namespace TheFinalBattle
             #endregion
         }
 
+        /// <summary>
+        /// Retrieves the name of the party parameter.
+        /// </summary>
+        /// <param name="party">The party whose name must be found.</param>
+        /// <returns>Heroes -- if Heroes party;<br />Monsters -- if Monster party;<br />Throws exception -- if invalid party parameter.</returns>
+        /// <exception cref="Exception">In case of invalid party input.</exception>
         public string GetBattlePartyName(Party party)
         {
             if (party == Heroes) return "Heroes";
@@ -119,6 +155,15 @@ namespace TheFinalBattle
             else throw new Exception("Can't match this party to retrieve a name!");
         }
 
+        /// <summary>
+        /// Retrieves the party object of a specific unit.
+        /// </summary>
+        /// <param name="unit">The unit whose the party must be found.</param>
+        /// <returns>
+        /// Heroes party -- if unit contained in heroes party of the battle;<br />
+        /// Monster party -- if unit contained in the monsters party of the battle;<br />
+        /// null -- if unit is not contained in any of the battle parties.
+        /// </returns>
         public Party? GetPartyFor(Character unit)
         {
             if (Heroes.Units.Contains(unit)) return Heroes;
@@ -126,6 +171,15 @@ namespace TheFinalBattle
             else return null;
         }
 
+        /// <summary>
+        /// Retrieves the enemy party object of a specific unit.
+        /// </summary>
+        /// <param name="unit">The unit whose the enemy party must be found.</param>
+        /// <returns>
+        /// Heroes party -- if unit is not contained in heroes party of the battle;<br />
+        /// Monster party -- if unit is not contained in the monsters party of the battle;<br />
+        /// null -- error case.
+        /// </returns>
         public Party? GetEnemyPartyFor(Character unit)
         {
             if (Heroes.Units.Contains(unit)) return Monsters;
@@ -133,8 +187,18 @@ namespace TheFinalBattle
             else return null;
         }
 
+        /// <summary>
+        /// Gets the player for whom the unit belongs to,.
+        /// </summary>
+        /// <param name="unit">The unit whose player needs to be found.</param>
+        /// <returns>The player/owner of the parameter unit.</returns>
         public IPlayer? GetPlayerFor(Character unit) => GetPartyFor(unit)?.Player;
 
+        /// <summary>
+        /// Retrieves all available player console actions based on his/her unit.
+        /// </summary>
+        /// <param name="playerUnit">Unit that will be used to retrieve the player console actions.</param>
+        /// <returns>The available player console actions.</returns>
         public IEnumerable<ActionConsoleMenuItem> GetAvailablePlayerConsoleActions(Character playerUnit)
         {
             var availableActions = new List<ActionConsoleMenuItem>();
@@ -184,7 +248,10 @@ namespace TheFinalBattle
             return availableActions;
         }
 
-
+        /// <summary>
+        /// Displays the battle status in a formatted way + sections.
+        /// </summary>
+        /// <param name="unitInTurn">Unit to highlight -- unit order.</param>
         public void DisplayBattleStatus(Character unitInTurn)
         {
             string topLines = "================================ *** BATTLE *** ================================";
@@ -260,10 +327,25 @@ namespace TheFinalBattle
         }
     }
 
+    /// <summary>
+    /// Creates organized sections that will show menu items in consoles in an organized manner.
+    /// </summary>
+    /// <param name="PlayerAction">The player action.</param>
+    /// <param name="Description">The description of the player action.</param>
     public record class ActionConsoleMenuItem(IAction PlayerAction, string Description)
     {
+        /// <summary>
+        /// Simply displays the description of the player action.
+        /// </summary>
+        /// <returns>Text of the player action.</returns>
         public override string ToString() => Description;
 
+        /// <summary>
+        /// Retrieves the action console menu items that are of type T.
+        /// </summary>
+        /// <typeparam name="T">The action type to investigate.</typeparam>
+        /// <param name="collection">Collection of action menu items to investigate.</param>
+        /// <returns>Lists of action menu items (of T type) found in the collection parameter.</returns>
         public static List<T> FindAllTypeMatchedActions<T>(IEnumerable<ActionConsoleMenuItem> collection)
             where T : IAction
         {
@@ -280,6 +362,13 @@ namespace TheFinalBattle
             return matchedActions;
         }
 
+        /// <summary>
+        /// Retrieves first action console menu item found in the collection parameter.
+        /// </summary>
+        /// <typeparam name="T">Type used to find the first action console menu item.</typeparam>
+        /// <param name="collection">Collection of search.</param>
+        /// <returns>Item of type T found in collection parameter.</returns>
+        /// <exception cref="Exception">In case of no item found in the collection of action menu items.</exception>
         public static T FindFirstTypeMatchedAction<T>(IEnumerable<ActionConsoleMenuItem> collection)
             where T : IAction
         {

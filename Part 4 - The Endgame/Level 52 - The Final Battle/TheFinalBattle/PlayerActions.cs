@@ -1,22 +1,48 @@
 ﻿namespace TheFinalBattle
 {
+    /// <summary>
+    /// Introduces all requirements for player actions.
+    /// </summary>
     public interface IAction
     {
+        /// <summary>
+        /// Runs this action relating to a player unit and takes account the 
+        /// current battle state.
+        /// </summary>
+        /// <param name="unit">Unit of action.</param>
+        /// <param name="battle">Current battle game state.</param>
         void Run(Character unit, Battle battle);
     }
 
     #region - Actions with no extra options when chosen.
+    /// <summary>
+    /// Do-nothing action of the game.
+    /// </summary>
     public class DoNothingAction : IAction
     {
         public void Run(Character unit, Battle battle)
             => ColoredConsole.WriteLine($" >> {unit.Name} did NOTHING.", ConsoleColor.Magenta);
     }
 
+    /// <summary>
+    /// Attack action of the game.
+    /// </summary>
     public class AttackAction : IAction
     {
+        /// <summary>
+        /// Type of attack in this action.
+        /// </summary>
         public IAttackType AttackType { get; }
+
+        /// <summary>
+        /// Attack data relating to this attack action.
+        /// </summary>
         private AttackData AttackData { get; set; }
 
+        /// <summary>
+        /// Creates an attack action based on an attack type.
+        /// </summary>
+        /// <param name="attackType">The type of the attack in this action.</param>
         public AttackAction(IAttackType attackType)
         {
             AttackType = attackType;
@@ -89,6 +115,13 @@
             }
         }
 
+        /// <summary>
+        /// Returns the attack action with the requested attack type.
+        /// </summary>
+        /// <typeparam name="T">Attack type requested.</typeparam>
+        /// <param name="attackActions">List of attack actions.</param>
+        /// <returns>The attack action with the requested attack type.</returns>
+        /// <exception cref="Exception">Error with find the attack action.</exception>
         public static AttackAction RetrieveAttackActionWithType<T>(List<AttackAction> attackActions) where T : IAttackType
         {
             foreach (var attackAction in attackActions)
@@ -101,10 +134,21 @@
     }
     #endregion
 
+    /// <summary>
+    /// Uses an item in the inventory.
+    /// </summary>
+    /// <typeparam name="T">Type of unit item.</typeparam>
     public class UseInventoryItemAction<T> : IAction where T : IUnitItem
     {
+        /// <summary>
+        /// List of inventory items.
+        /// </summary>
         public List<T> InventoryItems { get; }
 
+        /// <summary>
+        /// Creates an action with specific inventory items.
+        /// </summary>
+        /// <param name="inventoryItems">Inventory item choices.</param>
         public UseInventoryItemAction(List<T> inventoryItems)
             => InventoryItems = inventoryItems;
 
@@ -121,10 +165,17 @@
             }
         }
 
+        /// <summary>
+        /// Retrieves the player item choice.
+        /// </summary>
+        /// <param name="playerUnit">Unit of action.</param>
+        /// <param name="gameState">Current battle game state.</param>
+        /// <param name="player">Unit player.</param>
+        /// <returns>Type of unit item retrieved.</returns>
         public T? RetrievePlayerItemChoice(Character playerUnit, Battle gameState, IPlayer player)
         {
             // Step 1: Group the items found in this inventory...
-            IEnumerable<ItemGroupTypeInfo> itemGroups = GetDistictItemGroups(InventoryItems);
+            IEnumerable<ItemGroupTypeInfo> itemGroups = GetDistinctItemGroups(InventoryItems);
 
             // Step 2: Request the player's choice of item group...
             var itemTypeGroupByPlayer = player.ChooseItemTypeGroup(itemGroups);
@@ -135,7 +186,12 @@
             });
         }
 
-        public static IEnumerable<ItemGroupTypeInfo> GetDistictItemGroups(List<T> InventoryItems)
+        /// <summary>
+        /// Providers distict item group choices.
+        /// </summary>
+        /// <param name="InventoryItems">Inventory items.</param>
+        /// <returns>Distinct list of item groups.</returns>
+        public static IEnumerable<ItemGroupTypeInfo> GetDistinctItemGroups(List<T> InventoryItems)
         {
             return from items in InventoryItems
                    let categoryKey = (ItemType: items.GetType(), ItemName: items.Name)
@@ -146,8 +202,18 @@
         }
     }
 
+    /// <summary>
+    /// Item group info type (based on 3 settings).
+    /// </summary>
+    /// <param name="Type">Type of group info.</param>
+    /// <param name="Name">Name of group item.</param>
+    /// <param name="Quantity">Quantity of item type.</param>
     public record class ItemGroupTypeInfo(Type Type, string Name, int Quantity)
     {
+        /// <summary>
+        /// String representation of item group types, which is: "{Name} {((Quantity == 1) ? string.Empty : $"({Quantity})")}".
+        /// </summary>
+        /// <returns>String representation of item group types.</returns>
         public override string ToString()
             => $"{Name} {((Quantity == 1) ? string.Empty : $"({Quantity})")}";
     }

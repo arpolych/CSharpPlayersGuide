@@ -1,13 +1,31 @@
 ﻿namespace TheFinalBattle
 {
+    /// <summary>
+    /// Contains all functionality of the computer player in the game.
+    /// </summary>
     public class ComputerPlayer : Player
     {
+        /// <summary>
+        /// Creates a computer player.
+        /// </summary>
         public ComputerPlayer()
             : base() { }
 
+        /// <summary>
+        /// Creates a computer player with specified colors.
+        /// </summary>
+        /// <param name="primaryColor">Custom primary color.</param>
+        /// <param name="secondaryColor">Custom secondary color.</param>
         public ComputerPlayer(ConsoleColor primaryColor, ConsoleColor secondaryColor)
             : base(primaryColor, secondaryColor) { }
 
+        /// <summary>
+        /// Computer's function whose responsibility is choosing a player action.
+        /// </summary>
+        /// <param name="playerUnit">Unit of action.</param>
+        /// <param name="gameState">Current battle game state.</param>
+        /// <returns>The chosen player action.</returns>
+        /// <exception cref="NotImplementedException"></exception>
         public override IAction ChooseAction(Character playerUnit, Battle gameState)
         {
             // Step 1: Retrieve available player actions and prep essentials...
@@ -82,6 +100,12 @@
             }
         }
 
+        /// <summary>
+        /// Calculates the attack chance of the computer player.
+        /// </summary>
+        /// <param name="playerUnit">Unit of attack.</param>
+        /// <param name="pSpecialAttackChance">It's special attack chance.</param>
+        /// <param name="pStandardAttackChance">It's standard attack chance.</param>
         private unsafe void CalcAttackActionChance
             (Character playerUnit, int* pSpecialAttackChance, int* pStandardAttackChance)
         {
@@ -93,6 +117,11 @@
             *pStandardAttackChance = 100 - *pSpecialAttackChance; // 100 or [40 - 20] values...
         }
 
+        /// <summary>
+        /// Calculates the do-nothing computer chance.
+        /// </summary>
+        /// <param name="playerUnit">Candidate unit of this action.</param>
+        /// <returns>Chance value of this action.</returns>
         private int GetDoNothingActionChance(Character playerUnit)
         {
             /*
@@ -102,6 +131,12 @@
             return Battle.Randomness.Next(playerUnit.MaxHP - playerUnit.CurrentHP) % 10;
         }
 
+        /// <summary>
+        /// Calculates the consumable action chance.
+        /// </summary>
+        /// <param name="playerUnit">Unit of action.</param>
+        /// <param name="consumableNum">Number of consumable available.</param>
+        /// <returns>Chance value of this action.</returns>
         private int GetConsumablesActionChance(Character playerUnit, int consumableNum)
         {
             /*
@@ -114,6 +149,12 @@
             return (flag1 && flag2) ? 25 : 0;
         }
 
+        /// <summary>
+        /// Calculates the chance of equipping a gear.
+        /// </summary>
+        /// <param name="playerUnit">Unit of action.</param>
+        /// <param name="unitParty">Unit's party.</param>
+        /// <returns></returns>
         private int GetEquipGearActionChance(Character playerUnit, Party unitParty)
         {
             /*
@@ -124,6 +165,11 @@
             return flag1 ? 50 : 0;
         }
 
+        /// <summary>
+        /// Chooses an item group type.
+        /// </summary>
+        /// <param name="itemTypeGroups">Item group type list.</param>
+        /// <returns>The chosen item group type.</returns>
         public override ItemGroupTypeInfo ChooseItemTypeGroup(IEnumerable<ItemGroupTypeInfo> itemTypeGroups)
         {
             var array = itemTypeGroups.ToArray();
