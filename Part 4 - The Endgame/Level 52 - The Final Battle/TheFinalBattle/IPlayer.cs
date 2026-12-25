@@ -22,7 +22,7 @@
         /// </summary>
         /// <param name="playerUnit">The acting unit.</param>
         /// <param name="gameState">The current game state.</param>
-        /// <returns></returns>
+        /// <returns>The chosen action.</returns>
         IAction ChooseAction(Character playerUnit, Battle gameState);
         /// <summary>
         /// Chooses an item from the group.
